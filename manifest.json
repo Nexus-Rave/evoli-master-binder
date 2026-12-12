@@ -1,0 +1,16 @@
+
+{
+  "name": "Evoli Master Ultra Binder",
+  "short_name": "Evoli Binder",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171323",
+  "theme_color": "#171323",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    }
+  ]
+}
