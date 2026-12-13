@@ -1,11 +1,9 @@
 <!doctype html>
 <html lang="de">
 <head>
- <link rel="icon" type="image/png" href="icon.png">
- <link rel="manifest" href="manifest.json">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Evoli & Entwicklungen – Master Ultra Binder V9</title>
+<title>Evoli & Evolutions – Master Ultra Binder V11</title>
 <style>
 :root{color-scheme:dark;--bg:#10131c;--panel:#1a2030;--panel2:#222b3e;--gold:#e7c56b;--muted:#aab3c5;--line:#354057;--good:#80d6a0;--bad:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#252d43,#10131c 55%);color:#f4f2eb;font:15px/1.5 system-ui,Segoe UI,sans-serif}
@@ -74,6 +72,15 @@ body[data-theme="forest"]{--bg:#101b19;--panel:#1b2b27;--panel2:#263b34;--gold:#
 body[data-theme="lavender"]{--bg:#171323;--panel:#251f35;--panel2:#332a49;--gold:#d8b8ff;--muted:#c2b9d3;--line:#514366;--good:#b8e0bd;background:radial-gradient(circle at top,#44335d,#15111f 62%)}
 body[data-theme="eevee"]{--bg:#21180f;--panel:#302318;--panel2:#493321;--gold:#f2c27d;--muted:#d5c0a4;--line:#705238;--good:#a7d68c;background:radial-gradient(circle at top,#67472b,#1a120c 62%)}
 body[data-theme="ocean"]{--bg:#0e1a25;--panel:#172b3b;--panel2:#203b50;--gold:#8ed8ee;--muted:#b0c9d8;--line:#36576d;--good:#8ce0c5;background:radial-gradient(circle at top,#24516a,#0a141e 62%)}
+body[data-theme="flareon"]{--bg:#28130d;--panel:#3b2018;--panel2:#5a3020;--gold:#ffb35c;--muted:#f0c6a0;--line:#854c2e;--good:#ffd27d;background:radial-gradient(circle at top,#a94c20,#1b0e0a 65%)}
+body[data-theme="jolteon"]{--bg:#24200b;--panel:#39320f;--panel2:#554b17;--gold:#ffe66b;--muted:#e8dda1;--line:#82752b;--good:#d8f16b;background:radial-gradient(circle at top,#81721c,#171506 65%)}
+body[data-theme="umbreon"]{--bg:#0c1020;--panel:#171d35;--panel2:#252d4b;--gold:#9eafff;--muted:#b9c3e8;--line:#424d79;--good:#9bd9e8;background:radial-gradient(circle at top,#303d75,#080b17 65%)}
+body[data-theme="leafeon"]{--bg:#101d13;--panel:#1d3020;--panel2:#2b4930;--gold:#b9e58d;--muted:#c5d8b5;--line:#4c7049;--good:#9fe0a2;background:radial-gradient(circle at top,#426b37,#0b160e 65%)}
+body[data-theme="glaceon"]{--bg:#0c1c2a;--panel:#172e40;--panel2:#23465c;--gold:#a9eaff;--muted:#c2dce8;--line:#416c83;--good:#9ce8dc;background:radial-gradient(circle at top,#397b9a,#07131e 65%)}
+body[data-theme="sylveon"]{--bg:#281625;--panel:#3b2136;--panel2:#58314d;--gold:#ffacd8;--muted:#f0c5dc;--line:#86516f;--good:#b5eddb;background:radial-gradient(circle at top,#a34d7c,#1b0e19 65%)}
+.language-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.language-picker label{font-size:13px;color:var(--muted)}
+
 @media(max-width:600px){.motivation{padding:14px}.motivation-track{height:15px}.theme-picker select{flex:1}}
 
 /* V9 – digitaler Sammelordner */
@@ -106,15 +113,16 @@ body[data-theme="ocean"]{--bg:#0e1a25;--panel:#172b3b;--panel2:#203b50;--gold:#8
 <header>
 <h1>🦊 Evoli & Entwicklungen</h1>
 <p><b>Master Ultra Binder V9</b> · Sammelübersicht für Evoli, alle acht Entwicklungen und besondere Auftritte auf anderen Karten.</p>
-<p style="color:#e7c56b;font-size:13px">Tipp: Diese Datei herunterladen und direkt in Chrome oder Opera öffnen – nicht in der ChatGPT-Vorschau. Für den erstmaligen Kartenabruf ist eine Internetverbindung nötig.</p>
+<p style="color:#e7c56b;font-size:13px"></p>
 </header>
 <main>
 <div class="motivation" aria-live="polite">
- <div class="motivation-top"><span class="motivation-title">✨ Deine Sammelreise</span><span class="motivation-count" id="motivationPercent">0 % abgeschlossen</span></div>
+ <div class="motivation-top"><span class="motivation-title" id="motivationTitle">✨ Deine Sammelreise</span><span class="motivation-count" id="motivationPercent">0 % abgeschlossen</span></div>
  <div class="motivation-track" role="progressbar" aria-label="Sammelfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="motivationTrack"><div class="motivation-fill" id="motivationFill"></div></div>
  <div class="motivation-bottom"><span id="motivationMessage">Jede Karte bringt dich deinem Ziel näher!</span><strong id="motivationNext">Auf zur ersten Karte! 🦊</strong></div>
 </div>
-<div class="theme-picker"><label for="binderTheme">🎨 Binder-Hintergrund:</label><select id="binderTheme"><option value="classic">Mitternacht & Gold</option><option value="eevee">Evoli – warmes Fell</option><option value="forest">Waldgrün</option><option value="lavender">Psiana – Lavendel</option><option value="ocean">Aquana – Ozean</option></select><span class="note">Deine Auswahl wird auf diesem Gerät gespeichert.</span></div>
+<div class="theme-picker"><label for="binderTheme">🎨 Binder-Hintergrund:</label><select id="binderTheme"><option value="classic">Mitternacht & Gold</option><option value="eevee">Evoli – warmes Fell</option><option value="forest">Waldgrün</option><option value="lavender">Psiana – Lavendel</option><option value="ocean">Aquana – Ozean</option><option value="flareon">Flamara – Sonnenglut</option><option value="jolteon">Blitza – Elektroblitz</option><option value="umbreon">Nachtara – Mondnacht</option><option value="leafeon">Folipurba – Naturzauber</option><option value="glaceon">Glaziola – Eiswelt</option><option value="sylveon">Feelinara – Rosenglanz</option></select><span class="note">Deine Auswahl wird auf diesem Gerät gespeichert.</span></div>
+ <div class="language-picker"><label for="uiLanguage">🌐 Sprache / Language / 言語:</label><select id="uiLanguage"><option value="de">Deutsch</option><option value="en">English</option><option value="ja">日本語</option></select><span class="note" id="languageNote">Die Oberfläche kann umgestellt werden.</span></div>
 <div class="view-tabs" role="tablist" aria-label="Binder-Bereiche"><button type="button" id="collectionTab" class="active" aria-selected="true">📚 Kartenkatalog</button><button type="button" id="binderTab" aria-selected="false">✨ Virtueller Binder</button></div>
 <div id="collectionView">
 <div class="stats">
@@ -132,6 +140,7 @@ body[data-theme="ocean"]{--bg:#0e1a25;--panel:#172b3b;--panel2:#203b50;--gold:#8
   <input id="search" placeholder="Karte, Set oder Kartennummer suchen …">
   <select id="pokemon"><option value="">Alle Pokémon</option></select>
   <select id="language"><option value="">Alle Sprachen</option><option value="de">Deutsch</option><option value="en">Englisch</option><option value="ja">Japanisch</option></select>
+   <select id="catalogSort" aria-label="Karten sortieren"><option value="year">Sortierung: Jahr</option><option value="set">Sortierung: Set</option><option value="pokemon">Sortierung: Pokémon</option><option value="name">Sortierung: Kartenname</option></select>
   
   <button id="load">Kartenkatalog laden / aktualisieren</button>
   <button id="exportBackup" type="button">Sammelstand sichern</button>
@@ -760,10 +769,16 @@ function updateUniquePrintStats(){
  if(ownedEl)ownedEl.textContent=`${collected} von ${total} Drucke gesammelt`;
 }
 function render(){
- const q=$("search").value.toLowerCase(),p=$("pokemon").value,l=$("language").value;
+ const q=$("search").value.toLowerCase(),p=$("pokemon").value,l=$("language").value,sort=$("catalogSort")?.value||"year";
  const filtered=allCards.filter(c=>{
   const y=cardYear(c),n=canonicalName(c),setName=c.set?.name||"";
   return (selectedYear==="all"||y===Number(selectedYear))&&(!p||n===p)&&(!l||c.lang===l)&&(!q||[c.name,c.id,c.localId,c.number,setName,c.rarity].join(" ").toLowerCase().includes(q));
+ });
+ filtered.sort((a,b)=>{
+  if(sort==="set")return String(a.set?.name||"").localeCompare(String(b.set?.name||""))||String(a.localId||a.number||"").localeCompare(String(b.localId||b.number||""));
+  if(sort==="pokemon")return canonicalName(a).localeCompare(canonicalName(b))||String(a.set?.name||"").localeCompare(String(b.set?.name||""));
+  if(sort==="name")return String(a.name||"").localeCompare(String(b.name||""));
+  return (cardYear(a)||0)-(cardYear(b)||0)||String(a.set?.name||"").localeCompare(String(b.set?.name||""))||String(a.name||"").localeCompare(String(b.name||""));
  });
  $("heading").textContent=selectedYear==="all"?"Alle Jahrgänge":`Jahrgang ${selectedYear}`;
  $("shown").textContent=`${filtered.length} Karten angezeigt`;
@@ -851,8 +866,40 @@ $("binderPrev").addEventListener("click",()=>{binderPage=Math.max(0,binderPage-1
 $("binderNext").addEventListener("click",()=>{binderPage++;renderVirtualBinder()});
 $("binderFirst").addEventListener("click",()=>{binderPage=0;renderVirtualBinder()});
 
-function applyBinderTheme(theme){const allowed=["classic","eevee","forest","lavender","ocean"];const value=allowed.includes(theme)?theme:"classic";document.body.dataset.theme=value;const picker=$("binderTheme");if(picker)picker.value=value;try{localStorage.setItem("evoliBinderTheme_v1",value)}catch(e){}}
+
+// Oberfläche: Deutsch, English und 日本語. Auswahl wird lokal gespeichert.
+const uiText={
+ de:{motivation:"✨ Deine Sammelreise",tabs:["📚 Kartenkatalog","✨ Virtueller Binder"],theme:"🎨 Binder-Hintergrund:",language:"Sprache:",allYears:"Alle Jahrgänge",search:"Karte, Set oder Kartennummer suchen …",allPokemon:"Alle Pokémon",allLanguages:"Alle Sprachen",load:"Kartenkatalog laden / aktualisieren",backup:"Sammelstand sichern",restore:"Sicherung importieren",sort:["Sortierung: Jahr","Sortierung: Set","Sortierung: Pokémon","Sortierung: Kartenname"],year:"Jahresregister",cameos:"🔎 Cameo-Karten",binder:"✨ Dein virtueller Kartenbinder",binderSearch:"Im Binder nach Karte oder Set suchen …",first:"⟪ Erste Seite",prev:"← Zurück",next:"Weiter →",owned:"Besitze ich",set:"Set",number:"Kartennummer"},
+ en:{motivation:"✨ Your collecting journey",tabs:["📚 Card catalogue","✨ Virtual binder"],theme:"🎨 Binder theme:",language:"Language:",allYears:"All years",search:"Search card, set or card number …",allPokemon:"All Pokémon",allLanguages:"All languages",load:"Load / refresh card catalogue",backup:"Back up collection",restore:"Import backup",sort:["Sort: year","Sort: set","Sort: Pokémon","Sort: card name"],year:"Year index",cameos:"🔎 Cameo cards",binder:"✨ Your virtual card binder",binderSearch:"Search cards or sets in binder …",first:"⟪ First page",prev:"← Previous",next:"Next →",owned:"I own this",set:"Set",number:"Card number"},
+ ja:{motivation:"✨ コレクションの旅",tabs:["📚 カードカタログ","✨ バーチャルバインダー"],theme:"🎨 バインダーのテーマ:",language:"言語:",allYears:"すべての年",search:"カード・セット・番号を検索 …",allPokemon:"すべてのポケモン",allLanguages:"すべての言語",load:"カードカタログを読み込む / 更新",backup:"コレクションをバックアップ",restore:"バックアップを読み込む",sort:["並び替え：年","並び替え：セット","並び替え：ポケモン","並び替え：カード名"],year:"年別インデックス",cameos:"🔎 カメオカード",binder:"✨ バーチャルカードバインダー",binderSearch:"カードまたはセットを検索 …",first:"⟪ 最初のページ",prev:"← 戻る",next:"次へ →",owned:"所持",set:"セット",number:"カード番号"}
+};
+function setUiLanguage(code){
+ const lang=uiText[code]?code:"de",t=uiText[lang];document.documentElement.lang=lang;
+ try{localStorage.setItem("evoliBinderLanguage_v1",lang)}catch(e){}
+ const put=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ put("motivationMessage",lang==="de"?"Jede Karte bringt dich deinem Ziel näher!":lang==="en"?"Every card brings you closer to your goal!":"カード1枚ずつ、目標に近づこう！");
+ $("motivationTitle")?.replaceChildren(document.createTextNode(t.motivation));
+ $("collectionTab").textContent=t.tabs[0];$("binderTab").textContent=t.tabs[1];
+ document.querySelector('label[for="binderTheme"]').textContent=t.theme;
+ document.querySelector('label[for="uiLanguage"]').textContent=lang==="ja"?"🌐 言語:":lang==="en"?"🌐 Language:":"🌐 Sprache:";
+ $("search").placeholder=t.search;$("binderSearch").placeholder=t.binderSearch;
+ $("pokemon").options[0].text=t.allPokemon;$("language").options[0].text=t.allLanguages;
+ $("load").textContent=t.load;$("exportBackup").textContent=t.backup;$("importBackup").textContent=t.restore;
+ $("catalogSort").options[0].text=t.sort[0];$("catalogSort").options[1].text=t.sort[1];$("catalogSort").options[2].text=t.sort[2];$("catalogSort").options[3].text=t.sort[3];
+ $("binderSort").options[0].text=t.sort[0];$("binderSort").options[1].text=t.sort[2];$("binderSort").options[2].text=t.sort[1];$("binderSort").options[3].text=t.sort[3];
+ $("binderFirst").textContent=t.first;$("binderPrev").textContent=t.prev;$("binderNext").textContent=t.next;
+ $("heading").textContent=selectedYear==="all"?t.allYears:(lang==="ja"?`${selectedYear}年`:`${lang==="en"?"Year ":"Jahrgang "}${selectedYear}`);
+ const yr=document.querySelector("#collectionView .panel b");if(yr)yr.textContent=t.year;
+ const cameoTitle=document.querySelector("#cameoSection .sectionhead h2");if(cameoTitle)cameoTitle.textContent=t.cameos;
+ const binderTitle=document.querySelector("#binderView .binder-head h2");if(binderTitle)binderTitle.textContent=t.binder;
+ const ownedLabels=document.querySelectorAll(".owned");ownedLabels.forEach(label=>{const txt=[...label.childNodes].find(n=>n.nodeType===3);if(txt)txt.textContent=" "+t.owned});
+ $("uiLanguage").value=lang;
+ render();renderCameos();renderVirtualBinder();
+}
+
+function applyBinderTheme(theme){const allowed=["classic","eevee","forest","lavender","ocean","flareon","jolteon","umbreon","leafeon","glaceon","sylveon"];const value=allowed.includes(theme)?theme:"classic";document.body.dataset.theme=value;const picker=$("binderTheme");if(picker)picker.value=value;try{localStorage.setItem("evoliBinderTheme_v1",value)}catch(e){}}
 const themePicker=$("binderTheme");if(themePicker){let savedTheme="classic";try{savedTheme=localStorage.getItem("evoliBinderTheme_v1")||"classic"}catch(e){}applyBinderTheme(savedTheme);themePicker.addEventListener("change",e=>applyBinderTheme(e.target.value));}
+const languagePicker=$("uiLanguage");let savedUiLanguage="de";try{savedUiLanguage=localStorage.getItem("evoliBinderLanguage_v1")||"de"}catch(e){}setUiLanguage(savedUiLanguage);languagePicker.addEventListener("change",e=>setUiLanguage(e.target.value));
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 
 let lightboxItems=[],lightboxIndex=0,lightboxKind="main",lightboxZoom=1;
@@ -927,7 +974,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight")changeLightboxIndex(1);
 });
 
-["search","pokemon","language"].forEach(id=>$(id).addEventListener("input",render));
+["search","pokemon","language","catalogSort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
 
 function exportCollectionBackup(){
  const payload={format:"evoli-master-ultra-binder-backup",version:1,createdAt:new Date().toISOString(),owned,cameoOwned,priceHistory};
@@ -978,5 +1025,97 @@ makeYears();
 $("cameoSearch").addEventListener("input",renderCameos);$("cameoFilter").addEventListener("change",renderCameos);
 renderCameos();
 loadCards();
+
+/* Full interface localization layer (UI only; card/set/API data remains untouched). */
+const __uiTranslations = {"en": {"Master Ultra Binder V9": "Master Ultra Binder V10", "· Sammelübersicht für Evoli, alle acht Entwicklungen und besondere Auftritte auf anderen Karten.": "· Collection overview for Eevee, all eight evolutions, and special appearances on other cards.", "": "Tip: Download this file and open it directly in Chrome or Opera—not in the ChatGPT preview. An internet connection is required to load the cards for the first time.", "Deine Auswahl wird auf diesem Gerät gespeichert.": "Your selection is saved on this device.", "Die Oberfläche kann umgestellt werden.": "You can change the interface language.", "0 % abgeschlossen": "0% complete", "Jede Karte bringt dich deinem Ziel näher!": "Every card brings you closer to your goal!", "Auf zur ersten Karte! 🦊": "Let's find your first card! 🦊", "Einzigartige Kartendrucke": "Unique card prints", "davon gesammelt": "collected", "Erfasste Varianten": "Recorded variants", "Gesammelte Varianten": "Collected variants", "Varianten-Fortschritt": "Variant progress", "von": "of", "Varianten gesammelt": "variants collected", "Dein Jahresregister": "Your year index", "Wähle ein Jahr, um die darin erschienenen Karten zu sehen. Die Jahresbuttons sind aktiv; Jahre ohne gefundene Karten zeigen einen Hinweis statt einer leeren Seite.": "Choose a year to see the cards released in it. Year buttons are active; years without matching cards show a notice instead of a blank page.", "Kartenkatalog laden / aktualisieren": "Load / refresh card catalogue", "Der Kartenkatalog startet automatisch. Falls du die ChatGPT-Vorschau nutzt, lade diese Datei herunter und öffne sie in Chrome oder Opera. Für den Kartenabruf ist Internet erforderlich.": "The card catalogue loads automatically. If you are using the ChatGPT preview, download this file and open it in Chrome or Opera. An internet connection is required to load cards.", "Lade den Katalog, um Karten mit ihren echten Kartenbildern anzuzeigen.": "Load the catalogue to display cards with their actual card images.", "Hier sind Karten gelistet, auf denen Evoli im Artwork auftaucht, obwohl ein anderes Pokémon oder eine Trainerkarte im Mittelpunkt steht. Die Liste enthält englische, deutsche und japanische Druckversionen von Karten mit Auftritten von Evoli und seinen acht Entwicklungen. Sprachversionen werden getrennt geführt, wenn sie als eigene Drucke nachgewiesen sind. Ein Eintrag (Psychic Energy aus einem World Championships Deck) hat in der Bildquelle kein Kartenbild. Die Besitz-Häkchen werden unabhängig vom Hauptkatalog in diesem Browser gespeichert.": "This section lists cards where Eevee or one of its evolutions appears in the artwork, even though another Pokémon or a Trainer card is the main subject. It includes English, German and Japanese prints. Language versions are listed separately when documented as distinct prints. One entry (Psychic Energy from a World Championships Deck) has no image available from its image source. Ownership checkboxes are saved separately from the main catalogue in this browser.", "Alle Cameos": "All cameos", "Bereits gesammelt": "Collected", "Noch gesucht": "Still looking for", "Bild- und Fundstellenquellen:": "Image and reference sources:", "und": "and", ". Die Cameo-Liste ist eine recherchierte Arbeitsliste; einzelne Sprachdrucke und ältere Sonderkarten können weiterhin fehlen.": ". The cameo list is a researched working list; individual language prints and older special cards may still be missing.", "Was bereits funktioniert": "Features currently available", "Klickbare Jahresauswahl 1999–2026, Filter für Pokémon/Sprache/Suche, echte Kartenbilder aus TCGdex mit zusätzlichem Bildpfad-Fallback (besonders hilfreich bei älteren Sets 1999–2009), Cameo-Liste mit EN/DE/JP-Drucken, getrennte Zählung einzigartiger Kartendrucke und Varianten, erweiterte Auswertung detaillierter Varianten (u. a. Jumbo, Foil-Arten und Stempel) sowie Export/Import einer lokalen Sicherungsdatei.": "Clickable year selection from 1999–2026; Pokémon, language and search filters; real card images from TCGdex with an additional image-path fallback (especially useful for older sets from 1999–2009); cameo list with EN/DE/JP prints; separate counts for unique card prints and variants; detailed variant tracking (including jumbo, foil types and stamps); and export/import of a local backup file.", "Preise:": "Prices:", "Cardmarket-Trendpreise in EUR und – sofern vorhanden – TCGplayer-Marktpreise in USD werden aus den Preisdaten der TCGdex-Karten-API übernommen. Wenn vorhanden, vergleicht die Trendanzeige den 7-Tage- mit dem 30-Tage-Durchschnitt. Andernfalls vergleicht sie den aktuellen Preis mit dem letzten Preisstand, den du in diesem Browser gespeichert hast. Grün bedeutet höher, Rot niedriger. Das ist keine Garantie für einen tatsächlich erzielten Verkaufspreis; Zustand, Sprache und Variante beeinflussen den Wert.": "Cardmarket trend prices in EUR and, when available, TCGplayer market prices in USD are taken from the TCGdex card API. When available, the trend compares the 7-day and 30-day averages. Otherwise, it compares the current price with the last price saved in this browser. Green means higher; red means lower. This is not a guaranteed sale price; condition, language and variant affect value.", "Der reguläre Kartenkatalog ist nicht gleichbedeutend mit einem vollständigen Masterset: Cameos, Jumbo-Karten und manche Sonderdrucke müssen zusätzlich recherchiert werden. Preise fehlen bei Karten, für die die Datenquelle keinen passenden Marktdatensatz liefert.": "The regular card catalogue is not the same as a complete master set: cameos, jumbo cards and some special prints require additional research. Prices are unavailable for cards without a matching market data record.", "Deine abgehakten Karten werden automatisch einsortiert.": "Cards you mark as owned are sorted here automatically.", "Karten pro Seite": "cards per page", "Änderungen werden automatisch gespeichert": "Changes are saved automatically", "Deine Sammlung": "Your collection", "Hinweis: Der Binder zeigt die Hauptkarten, die du im Katalog mit „Besitze ich“ markiert hast. Cameo-Karten bleiben vorerst in ihrer eigenen Liste. Kartenbilder benötigen wie im Katalog eine Internetverbindung.": "Note: The binder displays main-catalogue cards you marked as owned. Cameo cards remain in their own list for now. As in the catalogue, card images require an internet connection.", "− Verkleinern": "− Zoom out", "Zoom zurücksetzen": "Reset zoom", "＋ Vergrößern": "＋ Zoom in", "← Vorherige Karte": "← Previous card", "Nächste Karte →": "Next card →", "Daten- und Bildnachweis: TCGdex · Scan-Fallbacks: PokéKartenliste, Binderplan, PK.TCG, PokéNomad und Serebii; Cameo-Abgleich: Collectorita und PokéCameos; Yellow-A-Prints: TCG Hunters und TCG Collector · Pokémon TCG © Nintendo / The Pokémon Company. Fan-Sammelübersicht, kein offizielles Produkt.": "Data and image credits: TCGdex · Scan fallbacks: PokéKartenliste, Binderplan, PK.TCG, PokéNomad and Serebii; cameo cross-check: Collectorita and PokéCameos; Yellow A prints: TCG Hunters and TCG Collector · Pokémon TCG © Nintendo / The Pokémon Company. Fan collection guide, not an official product.", "Bild konnte nicht geladen werden": "Could not load image", "Netzwerkfehler": "Network error", "Fehlendes Set-Symbol": "Missing set symbol", "Kartenkatalog wird geladen …": "Loading card catalogue …", "Die API hat keine passenden Karten zurückgegeben.": "The API did not return any matching cards.", "Keine Karten geladen. Details: ": "No cards loaded. Details: ", "Einige Sprachabfragen waren nicht erreichbar.": "Some language requests could not be reached.", "0 Karten angezeigt": "0 cards shown", "Set nicht angegeben": "Set not specified", "Jahr offen": "Year unknown", "Nicht verfügbar": "Not available", "Nicht angegeben": "Not specified", "Seltenheit nicht angegeben": "Rarity not specified", "Variante nicht angegeben": "Variant not specified", "Kartendaten-ID": "Card data ID", "Preisentwicklung": "Price trend", "Deine Sammelreise beginnt – jede Karte zählt!": "Your collecting journey begins—every card counts!", "Unglaublich – dein Katalog ist vollständig abgehakt! 🏆": "Amazing—your entire catalogue is checked off! 🏆", "Halbzeit geschafft – deine Sammlung wächst! 🌟": "Halfway there—your collection is growing! 🌟", "Ein schöner Anfang – Karte für Karte zum Ziel!": "A great start—one card at a time!", "bis zum nächsten 10er-Meilenstein": "until the next 10-card milestone", "Karte": "Card", "Karten": "Cards", "im Binder": "in binder", "Dein Binder wartet auf Karten": "Your binder is waiting for cards", "🦊 Noch sind keine Karten in deinem Binder.": "🦊 There are no cards in your binder yet.", "Hake im Kartenkatalog bei einer Karte „Besitze ich“ an – sie erscheint hier automatisch!": "Mark a card as “I own this” in the catalogue—it will appear here automatically!", "Pokémon-Karte": "Pokémon card", "Besitze ich": "I own this", "Set": "Set", "Kartennummer": "Card number", "Erscheinungsjahr": "Release year", "Sprache": "Language", "Seltenheit": "Rarity", "Variante": "Variant", "Fundstelle im Artwork": "Appearance in artwork", "Auftritt von": "Featuring", "Eintrags-ID": "Entry ID", "Cardmarket-Preis: nicht verfügbar": "Cardmarket price: unavailable", "Noch kein Preisvergleich vorhanden": "No price comparison available yet", "Jahrgang": "Year", "Alle": "All", "Alle Jahrgänge": "All years", "Alle Sprachen": "All languages", "Alle Pokémon": "All Pokémon", "Sortierung: Jahr": "Sort: year", "Sortierung: Set": "Sort: set", "Sortierung: Pokémon": "Sort: Pokémon", "Sortierung: Kartenname": "Sort: card name", "Jahresregister": "Year index", "⟪ Erste Seite": "⟪ First page", "← Zurück": "← Previous", "Weiter →": "Next →", "Seite": "Page"}, "ja": {"Master Ultra Binder V9": "マスターウルトラバインダー V10", "· Sammelübersicht für Evoli, alle acht Entwicklungen und besondere Auftritte auf anderen Karten.": "· イーブイと8種類の進化形、ほかのカードに登場する姿をまとめたコレクション一覧。", "": "ヒント：このファイルをダウンロードし、ChatGPTのプレビューではなくChromeまたはOperaで開いてください。初回のカード読み込みにはインターネット接続が必要です。", "Deine Auswahl wird auf diesem Gerät gespeichert.": "選択内容はこの端末に保存されます。", "Die Oberfläche kann umgestellt werden.": "表示言語を切り替えられます。", "0 % abgeschlossen": "0% 完了", "Jede Karte bringt dich deinem Ziel näher!": "カードを集めるたびに目標に近づきます！", "Auf zur ersten Karte! 🦊": "最初のカードを見つけましょう！🦊", "Einzigartige Kartendrucke": "カードの種類数", "Erfasste Varianten": "登録済みバリエーション", "Gesammelte Varianten": "収集済みバリエーション", "Varianten-Fortschritt": "バリエーションの進捗", "Dein Jahresregister": "年別一覧", "Wähle ein Jahr, um die darin erschienenen Karten zu sehen. Die Jahresbuttons sind aktiv; Jahre ohne gefundene Karten zeigen einen Hinweis statt einer leeren Seite.": "年を選ぶと、その年に発売されたカードが表示されます。該当カードがない年には、空白ページの代わりに案内が表示されます。", "Kartenkatalog laden / aktualisieren": "カードカタログを読み込む／更新", "Der Kartenkatalog startet automatisch. Falls du die ChatGPT-Vorschau nutzt, lade diese Datei herunter und öffne sie in Chrome oder Opera. Für den Kartenabruf ist Internet erforderlich.": "カードカタログは自動的に読み込まれます。ChatGPTのプレビューを使用している場合は、このファイルをダウンロードしてChromeまたはOperaで開いてください。カードの取得にはインターネット接続が必要です。", "Lade den Katalog, um Karten mit ihren echten Kartenbildern anzuzeigen.": "カタログを読み込むと、実際のカード画像が表示されます。", "Alle Cameos": "すべてのカメオ", "Bereits gesammelt": "収集済み", "Noch gesucht": "未収集", "Bild- und Fundstellenquellen:": "画像・情報の出典：", "und": "および", "Was bereits funktioniert": "利用できる機能", "Preise:": "価格：", "Deine abgehakten Karten werden automatisch einsortiert.": "所持済みにしたカードは自動的にここへ整理されます。", "Karten pro Seite": "ページあたりのカード数", "Änderungen werden automatisch gespeichert": "変更は自動的に保存されます", "Deine Sammlung": "あなたのコレクション", "− Verkleinern": "− 縮小", "Zoom zurücksetzen": "ズームをリセット", "＋ Vergrößern": "＋ 拡大", "← Vorherige Karte": "← 前のカード", "Nächste Karte →": "次のカード →", "Bild konnte nicht geladen werden": "画像を読み込めませんでした", "Netzwerkfehler": "ネットワークエラー", "Fehlendes Set-Symbol": "セットのシンボルがありません", "Kartenkatalog wird geladen …": "カードカタログを読み込み中…", "Die API hat keine passenden Karten zurückgegeben.": "APIから該当するカードが返されませんでした。", "Keine Karten geladen. Details: ": "カードを読み込めませんでした。詳細：", "Set nicht angegeben": "セット未指定", "Jahr offen": "年不明", "Nicht verfügbar": "利用不可", "Nicht angegeben": "未指定", "Seltenheit nicht angegeben": "レアリティ未指定", "Variante nicht angegeben": "バリエーション未指定", "Kartendaten-ID": "カードデータID", "Preisentwicklung": "価格の推移", "Deine Sammelreise beginnt – jede Karte zählt!": "コレクションの旅が始まります。一枚一枚が大切です！", "Unglaublich – dein Katalog ist vollständig abgehakt! 🏆": "すごい！カタログをすべて収集済みにしました！🏆", "Halbzeit geschafft – deine Sammlung wächst! 🌟": "折り返し地点です！コレクションが増えています！🌟", "Ein schöner Anfang – Karte für Karte zum Ziel!": "いいスタートです。一枚ずつ目標へ！", "bis zum nächsten 10er-Meilenstein": "次の10枚達成まで", "Karte": "カード", "Karten": "カード", "im Binder": "バインダー内", "Dein Binder wartet auf Karten": "カードが追加されるのを待っています", "Pokémon-Karte": "ポケモンカード", "Besitze ich": "所持", "Set": "セット", "Kartennummer": "カード番号", "Erscheinungsjahr": "発売年", "Sprache": "言語", "Seltenheit": "レアリティ", "Variante": "バリエーション", "Fundstelle im Artwork": "イラスト内の登場箇所", "Auftritt von": "登場ポケモン", "Eintrags-ID": "項目ID", "Cardmarket-Preis: nicht verfügbar": "Cardmarket価格：利用不可", "Noch kein Preisvergleich vorhanden": "価格比較データはまだありません", "Jahrgang": "年", "Alle": "すべて", "Alle Jahrgänge": "すべての年", "Alle Sprachen": "すべての言語", "Alle Pokémon": "すべてのポケモン", "Sortierung: Jahr": "並び替え：年", "Sortierung: Set": "並び替え：セット", "Sortierung: Pokémon": "並び替え：ポケモン", "Sortierung: Kartenname": "並び替え：カード名", "Jahresregister": "年別一覧", "⟪ Erste Seite": "⟪ 最初のページ", "← Zurück": "← 前へ", "Weiter →": "次へ →", "Seite": "ページ"}};
+const __uiOriginalNodes = new WeakMap();
+const __uiOriginalAttrs = new WeakMap();
+function __uiLang(){ return (localStorage.getItem("evoliBinderLanguage_v1") || "de"); }
+function __uiTranslateText(value, lang){
+  if(lang==="de") return value;
+  const dict=__uiTranslations[lang]||{};
+  if(Object.prototype.hasOwnProperty.call(dict,value)) return dict[value];
+  let out=value;
+  // Dynamic interface messages whose values vary at runtime.
+  if(lang==="en"){
+    out=out.replace(/^Geladen: ([\d,]+) Karten-Datensätze mit ([\d,]+) Varianten\.(.*)$/,"Loaded: $1 card records with $2 variants.$3");
+    out=out.replace(/^(\d+) von (\d+) Drucke gesammelt$/,"$1 of $2 prints collected");
+    out=out.replace(/^(\d+) von (\d+) Varianten gesammelt$/,"$1 of $2 variants collected");
+    out=out.replace(/^(\d+) von (\d+) gesammelt(?: \((\d+)%\))?$/,"$1 of $2 collected$3");
+    out=out.replace(/^(\d+) Karten angezeigt$/,"$1 cards shown");
+    out=out.replace(/^(\d+) Karten im Binder$/,"$1 cards in binder");
+    out=out.replace(/^Seite (\d+) von (\d+)$/,"Page $1 of $2");
+    out=out.replace(/^Seite (\d+) \/ (\d+)$/,"Page $1 / $2");
+    out=out.replace(/^Jahrgang (\d+)$/,"Year $1");
+    out=out.replace(/^Sammlungsseite (\d+)$/,"Collection page $1");
+    out=out.replace(/^Kartendetails werden ergänzt … (.*)$/,"Adding card details … $1");
+    out=out.replace(/^Für diese Auswahl wurden keine Karten gefunden\./,"No cards were found for this selection.");
+    out=out.replace(/^Noch keine Daten geladen\./,"No data loaded yet.");
+    out=out.replace(/^Es wurden keine Karten geladen\./,"No cards were loaded.");
+    out=out.replace(/^Bild konnte nicht geladen werden$/,"Could not load image");
+    out=out.replace(/^Sprache: /,"Language: ");
+  } else {
+    out=out.replace(/^Geladen: ([\d,]+) Karten-Datensätze mit ([\d,]+) Varianten\.(.*)$/,"読み込み完了：カードデータ $1 件、バリエーション $2 件。$3");
+    out=out.replace(/^(\d+) von (\d+) Drucke gesammelt$/,"$1 / $2 種類のカードを収集");
+    out=out.replace(/^(\d+) von (\d+) Varianten gesammelt$/,"$1 / $2 バリエーションを収集");
+    out=out.replace(/^(\d+) Karten angezeigt$/,"カード $1 枚を表示");
+    out=out.replace(/^(\d+) Karten im Binder$/,"バインダー内のカード：$1 枚");
+    out=out.replace(/^Seite (\d+) von (\d+)$/,"$1 / $2 ページ");
+    out=out.replace(/^Seite (\d+) \/ (\d+)$/,"$1 / $2 ページ");
+    out=out.replace(/^Jahrgang (\d+)$/,"$1年");
+    out=out.replace(/^Sammlungsseite (\d+)$/,"コレクションページ $1");
+    out=out.replace(/^Kartendetails werden ergänzt … (.*)$/,"カード情報を追加中… $1");
+    out=out.replace(/^Für diese Auswahl wurden keine Karten gefunden\./,"この条件に一致するカードはありません。");
+    out=out.replace(/^Noch keine Daten geladen\./,"データはまだ読み込まれていません。");
+    out=out.replace(/^Es wurden keine Karten geladen\./,"カードを読み込めませんでした。");
+    out=out.replace(/^Sprache: /,"言語：");
+  }
+  return out;
+}
+function __uiTranslateNode(node, lang){
+  if(!node || node.nodeType!==3) return;
+  let state=__uiOriginalNodes.get(node);
+  const current=node.nodeValue;
+  if(!state || current!==state.last){ state={source:current,last:current}; __uiOriginalNodes.set(node,state); }
+  const translated=__uiTranslateText(state.source,lang);
+  if(current!==translated){ state.last=translated; node.nodeValue=translated; }
+}
+function __uiTranslateElement(el,lang){
+  if(!el || el.nodeType!==1) return;
+  for(const attr of ["placeholder","title","aria-label"]){
+    if(!el.hasAttribute(attr)) continue;
+    let state=__uiOriginalAttrs.get(el);
+    if(!state){state={};__uiOriginalAttrs.set(el,state);}
+    const current=el.getAttribute(attr);
+    if(!state[attr] || current!==state[attr].last) state[attr]={source:current,last:current};
+    const translated=__uiTranslateText(state[attr].source,lang);
+    if(current!==translated){state[attr].last=translated;el.setAttribute(attr,translated);}
+  }
+  if(el.tagName==="OPTION" || el.tagName==="BUTTON" || el.tagName==="LABEL" || el.tagName==="SUMMARY"){
+    for(const n of el.childNodes) if(n.nodeType===3) __uiTranslateNode(n,lang);
+  }
+}
+function __uiTranslateTree(root=document.body){
+  const lang=__uiLang();
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n=>__uiTranslateNode(n,lang));
+  if(root.querySelectorAll) root.querySelectorAll("*").forEach(el=>__uiTranslateElement(el,lang));
+}
+const __uiObserver=new MutationObserver(records=>{
+  const lang=__uiLang();
+  for(const rec of records){
+    if(rec.type==="characterData") __uiTranslateNode(rec.target,lang);
+    else for(const n of rec.addedNodes){
+      if(n.nodeType===3) __uiTranslateNode(n,lang);
+      else if(n.nodeType===1){__uiTranslateElement(n,lang);__uiTranslateTree(n);}
+    }
+  }
+});
+__uiObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+document.documentElement.lang=__uiLang();
+requestAnimationFrame(()=>__uiTranslateTree());
+$("uiLanguage")?.addEventListener("change",()=>requestAnimationFrame(()=>__uiTranslateTree()));
+
 </script>
 </body></html>
